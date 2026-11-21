@@ -19,7 +19,7 @@ const WORKER_DIR = path.join(os.homedir(), '.claude-mem');
 const LOG_DIR = path.join(WORKER_DIR, 'logs');
 const PID_FILE = path.join(WORKER_DIR, 'worker.pid');
 const WORKER_PORT = process.env.WORKER_PORT || 37777;
-const WORKER_SCRIPT = path.join(process.env.CCHUB_MCP_DIR || "/home/chiendv/.cchub/library/mcp-servers", 'claude-mem-server', 'dist', 'services', 'worker.js');
+const WORKER_SCRIPT = path.join(process.env.CCHUB_MCP_DIR || "@@CCHUB_LIBRARY@@/mcp-servers", 'claude-mem-server', 'dist', 'services', 'worker.js');
 
 // Ensure directories exist
 function ensureDirectories() {

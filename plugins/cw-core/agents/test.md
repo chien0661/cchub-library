@@ -143,7 +143,7 @@ Minimum screenshots required per web UI task:
 ### 4. Create Test Report
 Create file: `docs/tasks/TASK-ID/deliveries/test-reports/test-report.md`
 
-Use template from `/home/chiendv/.cchub/library/plugins/cw-core/templates/test-report-template.md`
+Use template from `@@CCHUB_LIBRARY@@/plugins/cw-core/templates/test-report-template.md`
 
 Include:
 - Test statistics (scenarios, passed, failed)

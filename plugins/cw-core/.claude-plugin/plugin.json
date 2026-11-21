@@ -1,5 +1,5 @@
 {
   "name": "cw-core",
-  "version": "1.10.2",
+  "version": "1.10.3",
   "description": "Multi-agent task workflow: agents, task skills, review/test/docs, opencode integration"
 }

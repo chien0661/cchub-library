@@ -73,7 +73,7 @@ docs/tasks/TASK-XXX/
     └── final-specs/              ← functional design (supersedes DetailDesign)
 ```
 
-**Full details:** [/home/chiendv/.cchub/library/shared/docs/guide/workflow/MULTI_AGENT_ORCHESTRATION.md](/home/chiendv/.cchub/library/shared/docs/guide/workflow/MULTI_AGENT_ORCHESTRATION.md)
+**Full details:** [@@CCHUB_LIBRARY@@/shared/docs/guide/workflow/MULTI_AGENT_ORCHESTRATION.md](@@CCHUB_LIBRARY@@/shared/docs/guide/workflow/MULTI_AGENT_ORCHESTRATION.md)
 
 **Agent docs in `.claude/agents/`:**
 - `code-implementation.md` - Implementation guidelines
@@ -92,7 +92,7 @@ Agents automatically remember context across sessions via hook-based capture and
 - `/memory-export` - Export memory as markdown
 - Wrap sensitive data in `<private>...</private>` tags
 
-**Guides:** [/home/chiendv/.cchub/library/shared/docs/guide/reference/using-persistent-memory.md](/home/chiendv/.cchub/library/shared/docs/guide/reference/using-persistent-memory.md) | [/home/chiendv/.cchub/library/shared/docs/guide/reference/PERSISTENT_MEMORY_ARCHITECTURE.md](/home/chiendv/.cchub/library/shared/docs/guide/reference/PERSISTENT_MEMORY_ARCHITECTURE.md) | [/home/chiendv/.cchub/library/shared/docs/guide/setup/remote-memory-deployment.md](/home/chiendv/.cchub/library/shared/docs/guide/setup/remote-memory-deployment.md)
+**Guides:** [@@CCHUB_LIBRARY@@/shared/docs/guide/reference/using-persistent-memory.md](@@CCHUB_LIBRARY@@/shared/docs/guide/reference/using-persistent-memory.md) | [@@CCHUB_LIBRARY@@/shared/docs/guide/reference/PERSISTENT_MEMORY_ARCHITECTURE.md](@@CCHUB_LIBRARY@@/shared/docs/guide/reference/PERSISTENT_MEMORY_ARCHITECTURE.md) | [@@CCHUB_LIBRARY@@/shared/docs/guide/setup/remote-memory-deployment.md](@@CCHUB_LIBRARY@@/shared/docs/guide/setup/remote-memory-deployment.md)
 
 ## MCP Hybrid Documentation Rule
 
@@ -145,4 +145,4 @@ Implemented JWT-based authentication with refresh token support.
 
 ## opencode Integration
 
-opencode runs as a peer session sharing skills, MCP, `CLAUDE.md`/`PROJECT.md` and `docs/tasks/`. Use `/opencode` and the `agent-bridge` MCP tools (`send_message`, `read_inbox`, `wait_for_message`, `list_peers`). Setup: `node /home/chiendv/.cchub/library/plugins/cw-core/scripts/sync-opencode.js`. Guide: [/home/chiendv/.cchub/library/shared/docs/guide/reference/opencode-integration.md](/home/chiendv/.cchub/library/shared/docs/guide/reference/opencode-integration.md)
+opencode runs as a peer session sharing skills, MCP, `CLAUDE.md`/`PROJECT.md` and `docs/tasks/`. Use `/opencode` and the `agent-bridge` MCP tools (`send_message`, `read_inbox`, `wait_for_message`, `list_peers`). Setup: `node @@CCHUB_LIBRARY@@/plugins/cw-core/scripts/sync-opencode.js`. Guide: [@@CCHUB_LIBRARY@@/shared/docs/guide/reference/opencode-integration.md](@@CCHUB_LIBRARY@@/shared/docs/guide/reference/opencode-integration.md)

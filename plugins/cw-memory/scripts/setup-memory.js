@@ -19,7 +19,7 @@ const os = require('os');
 
 const WORKER_DIR = path.join(os.homedir(), '.claude-mem');
 const LOG_DIR = path.join(WORKER_DIR, 'logs');
-const MCP_SERVER_DIR = path.join(process.env.CCHUB_MCP_DIR || "/home/chiendv/.cchub/library/mcp-servers", 'claude-mem-server');
+const MCP_SERVER_DIR = path.join(process.env.CCHUB_MCP_DIR || "@@CCHUB_LIBRARY@@/mcp-servers", 'claude-mem-server');
 const WORKER_PORT = process.env.WORKER_PORT || 37777;
 
 console.log('='.repeat(60));

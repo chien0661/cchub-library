@@ -64,7 +64,7 @@ Auto-classify by keywords in title/labels:
 | API, Endpoint, REST | `docs/api/` |
 | Feature, Guide, How to | `docs/features/` |
 | SRS, Specification, Architecture | `${CLAUDE_PLUGIN_ROOT}/templates/specs/` |
-| Tutorial, Setup | `/home/chiendv/.cchub/library/shared/docs/guide/setup/` |
+| Tutorial, Setup | `@@CCHUB_LIBRARY@@/shared/docs/guide/setup/` |
 | Default | `docs/confluence-imports/` |
 
 Override with `--folder docs/custom/`.
@@ -151,7 +151,7 @@ Steps:
 4. Verify at http://10.254.136.35:8090
 
 VDS templates: `${CLAUDE_PLUGIN_ROOT}/templates/specs/vds-srs-template.html`, `${CLAUDE_PLUGIN_ROOT}/templates/specs/vds-detail-design-template.html`
-See: `/home/chiendv/.cchub/library/shared/docs/guide/reference/VDS_CONFLUENCE_PUBLISHING.md` for full VDS guide.
+See: `@@CCHUB_LIBRARY@@/shared/docs/guide/reference/VDS_CONFLUENCE_PUBLISHING.md` for full VDS guide.
 
 ### Publish Parameters
 

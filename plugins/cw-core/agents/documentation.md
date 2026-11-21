@@ -23,7 +23,7 @@ For each endpoint, document: path, method, description, request params/body, res
 
 ### 3. Generate Functional Design Document (Thiết kế chi tiết)
 File: `docs/tasks/TASK-ID/deliveries/final-specs/[feature-name]-functional-design.md`
-Template: `/home/chiendv/.cchub/library/plugins/cw-core/templates/specs/functional-design-template.md`
+Template: `@@CCHUB_LIBRARY@@/plugins/cw-core/templates/specs/functional-design-template.md`
 
 **Purpose:** Client/tester-facing document. Describes the feature in natural language so testers and customers can understand the functional behavior without reading code.
 
@@ -159,7 +159,7 @@ Before marking "DONE":
    - Document error codes
 5. Generate functional design document:
    docs/tasks/TASK-001/deliveries/final-specs/user-profile-functional-design.md
-   - Use template: /home/chiendv/.cchub/library/plugins/cw-core/templates/specs/functional-design-template.md
+   - Use template: @@CCHUB_LIBRARY@@/plugins/cw-core/templates/specs/functional-design-template.md
    - Write in Vietnamese, natural language (no code, SQL is OK)
    - Cover: overview, data flow, APIs, DB schema, business rules, error handling, cache
    - This file is the primary delivery artifact for testers and clients

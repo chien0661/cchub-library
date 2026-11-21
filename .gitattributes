@@ -1,0 +1,13 @@
+# cchub: absolute library paths are stored as @@CCHUB_LIBRARY@@ and expanded per machine
+*.md filter=cchubpath
+*.js filter=cchubpath
+*.mjs filter=cchubpath
+*.cjs filter=cchubpath
+*.ts filter=cchubpath
+*.json filter=cchubpath
+*.sh filter=cchubpath
+*.py filter=cchubpath
+*.yaml filter=cchubpath
+*.yml filter=cchubpath
+*.txt filter=cchubpath
+*.toml filter=cchubpath

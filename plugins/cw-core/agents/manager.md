@@ -16,12 +16,12 @@ Based on task status in `docs/tasks/dashboard.md`, spawn the appropriate agent:
 
 | Task Status | Agent to Spawn | Config File |
 |-------------|----------------|-------------|
-| **TODO** | Code Implementation Agent | `/home/chiendv/.cchub/library/plugins/cw-core/agents/code-implementation.md` |
-| **IN_PROGRESS** | Code Implementation Agent | `/home/chiendv/.cchub/library/plugins/cw-core/agents/code-implementation.md` |
-| **IN_REVIEW** | Code Review Agent | `/home/chiendv/.cchub/library/plugins/cw-core/agents/code-review.md` |
-| **CLARIFICATION_NEEDED** | Code Implementation Agent (answer-only) | `/home/chiendv/.cchub/library/plugins/cw-core/agents/code-implementation.md` |
-| **IN_TESTING** | Test Agent | `/home/chiendv/.cchub/library/plugins/cw-core/agents/test.md` |
-| **DOCUMENTING** | Documentation Agent | `/home/chiendv/.cchub/library/plugins/cw-core/agents/documentation.md` |
+| **TODO** | Code Implementation Agent | `@@CCHUB_LIBRARY@@/plugins/cw-core/agents/code-implementation.md` |
+| **IN_PROGRESS** | Code Implementation Agent | `@@CCHUB_LIBRARY@@/plugins/cw-core/agents/code-implementation.md` |
+| **IN_REVIEW** | Code Review Agent | `@@CCHUB_LIBRARY@@/plugins/cw-core/agents/code-review.md` |
+| **CLARIFICATION_NEEDED** | Code Implementation Agent (answer-only) | `@@CCHUB_LIBRARY@@/plugins/cw-core/agents/code-implementation.md` |
+| **IN_TESTING** | Test Agent | `@@CCHUB_LIBRARY@@/plugins/cw-core/agents/test.md` |
+| **DOCUMENTING** | Documentation Agent | `@@CCHUB_LIBRARY@@/plugins/cw-core/agents/documentation.md` |
 | **DONE** | No action | (Task complete) |
 
 ### Workflow Selection
@@ -71,12 +71,12 @@ For tasks with `workflow: fast-track`:
 
 **Fast-track dispatch prompt for Code Implementation Agent** (model: `haiku`):
 ```
-You are the Code Implementation Agent. Read your configuration from /home/chiendv/.cchub/library/plugins/cw-core/agents/code-implementation.md. This is a FAST-TRACK implementation for TASK-[ID]. Focus on the minimal change needed. Skip comprehensive unit tests — only verify existing tests still pass. Update task status to IN_REVIEW when complete.
+You are the Code Implementation Agent. Read your configuration from @@CCHUB_LIBRARY@@/plugins/cw-core/agents/code-implementation.md. This is a FAST-TRACK implementation for TASK-[ID]. Focus on the minimal change needed. Skip comprehensive unit tests — only verify existing tests still pass. Update task status to IN_REVIEW when complete.
 ```
 
 **Fast-track dispatch prompt for Code Review Agent** (model: `sonnet`):
 ```
-You are the Code Review Agent. Read your configuration from /home/chiendv/.cchub/library/plugins/cw-core/agents/code-review.md. This is a FAST-TRACK review for TASK-[ID]. Perform abbreviated review: focus on correctness, no regressions, no security issues. Skip SonarQube and full checklist. If APPROVED, update task status directly to DONE (skip IN_TESTING and DOCUMENTING).
+You are the Code Review Agent. Read your configuration from @@CCHUB_LIBRARY@@/plugins/cw-core/agents/code-review.md. This is a FAST-TRACK review for TASK-[ID]. Perform abbreviated review: focus on correctness, no regressions, no security issues. Skip SonarQube and full checklist. If APPROVED, update task status directly to DONE (skip IN_TESTING and DOCUMENTING).
 ```
 
 **Fast-track eligibility check** — before using fast-track, verify:
@@ -102,17 +102,17 @@ Override models via PROJECT.md `agent-models` section if defined.
 
 **Code Implementation Agent** (model: `sonnet`):
 ```
-You are the Code Implementation Agent. Read your configuration from /home/chiendv/.cchub/library/plugins/cw-core/agents/code-implementation.md. Implement TASK-[ID] from docs/tasks/dashboard.md following all guidelines. Update task status to IN_REVIEW when complete and create handoff document.
+You are the Code Implementation Agent. Read your configuration from @@CCHUB_LIBRARY@@/plugins/cw-core/agents/code-implementation.md. Implement TASK-[ID] from docs/tasks/dashboard.md following all guidelines. Update task status to IN_REVIEW when complete and create handoff document.
 ```
 
 **Code Review Agent** (model: `opus`):
 ```
-You are the Code Review Agent. Read your configuration from /home/chiendv/.cchub/library/plugins/cw-core/agents/code-review.md. Review TASK-[ID] from docs/tasks/TASK-[ID]/task.md. Create review report at docs/tasks/TASK-[ID]/handoff/review-report.md and update task status based on your decision (APPROVED → IN_TESTING, CHANGES_REQUESTED → IN_PROGRESS).
+You are the Code Review Agent. Read your configuration from @@CCHUB_LIBRARY@@/plugins/cw-core/agents/code-review.md. Review TASK-[ID] from docs/tasks/TASK-[ID]/task.md. Create review report at docs/tasks/TASK-[ID]/handoff/review-report.md and update task status based on your decision (APPROVED → IN_TESTING, CHANGES_REQUESTED → IN_PROGRESS).
 ```
 
 **Test Agent** (model: `sonnet`):
 ```
-You are the Test Agent. Read your configuration from /home/chiendv/.cchub/library/plugins/cw-core/agents/test.md. Create and execute all tests for TASK-[ID]. Create test report at docs/tasks/TASK-[ID]/deliveries/test-reports/test-report.md. Update task status to DOCUMENTING if all pass, or IN_PROGRESS with bug report in docs/tasks/TASK-[ID]/bugs/ if any fail.
+You are the Test Agent. Read your configuration from @@CCHUB_LIBRARY@@/plugins/cw-core/agents/test.md. Create and execute all tests for TASK-[ID]. Create test report at docs/tasks/TASK-[ID]/deliveries/test-reports/test-report.md. Update task status to DOCUMENTING if all pass, or IN_PROGRESS with bug report in docs/tasks/TASK-[ID]/bugs/ if any fail.
 ```
 
 **Clarification Agent** (model: `sonnet`):
@@ -122,7 +122,7 @@ You are the Code Implementation Agent in ANSWER-ONLY mode. Read the review repor
 
 **Documentation Agent** (model: `haiku`):
 ```
-You are the Documentation Agent. Read your configuration from /home/chiendv/.cchub/library/plugins/cw-core/agents/documentation.md. Update all documentation for TASK-[ID] from docs/tasks/dashboard.md. Commit documentation and update task status to DONE.
+You are the Documentation Agent. Read your configuration from @@CCHUB_LIBRARY@@/plugins/cw-core/agents/documentation.md. Update all documentation for TASK-[ID] from docs/tasks/dashboard.md. Commit documentation and update task status to DONE.
 ```
 
 ---
@@ -275,11 +275,11 @@ When a task reaches IN_TESTING, spawn 3 teammates instead of 1 Test Agent.
 All test teammates use `model: "sonnet"` (same as single Test Agent dispatch).
 
 ```
-Teammate 1 (model: sonnet): "Run API contract and smoke tests for TASK-[ID]. Read /home/chiendv/.cchub/library/plugins/cw-core/agents/test.md for guidelines. Create partial test report. Report results to lead when done."
+Teammate 1 (model: sonnet): "Run API contract and smoke tests for TASK-[ID]. Read @@CCHUB_LIBRARY@@/plugins/cw-core/agents/test.md for guidelines. Create partial test report. Report results to lead when done."
 
-Teammate 2 (model: sonnet): "Run integration tests for TASK-[ID]. Validate database operations. Read /home/chiendv/.cchub/library/plugins/cw-core/agents/test.md for guidelines. Create partial test report. Report results to lead when done."
+Teammate 2 (model: sonnet): "Run integration tests for TASK-[ID]. Validate database operations. Read @@CCHUB_LIBRARY@@/plugins/cw-core/agents/test.md for guidelines. Create partial test report. Report results to lead when done."
 
-Teammate 3 (model: sonnet): "Run business rule and E2E tests for TASK-[ID]. Read /home/chiendv/.cchub/library/plugins/cw-core/agents/test.md for guidelines. Create partial test report. Report results to lead when done."
+Teammate 3 (model: sonnet): "Run business rule and E2E tests for TASK-[ID]. Read @@CCHUB_LIBRARY@@/plugins/cw-core/agents/test.md for guidelines. Create partial test report. Report results to lead when done."
 ```
 
 **After all 3 return:**

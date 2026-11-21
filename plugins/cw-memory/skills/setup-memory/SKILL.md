@@ -137,7 +137,7 @@ Set up the Persistent Memory system for never-lose-context capability across Cla
 
 ## Advanced Options
 
-- **Remote team deployment**: See `/home/chiendv/.cchub/library/shared/docs/guide/setup/remote-memory-deployment.md`
+- **Remote team deployment**: See `@@CCHUB_LIBRARY@@/shared/docs/guide/setup/remote-memory-deployment.md`
 - **Switch modes**: Change `WORKER_URL` in `.mcp.json` and `.claude/settings.local.json`
 - **Custom port**: Change in docker-compose.yml ports and WORKER_URL in settings
 - **Database backup**: Docker: `docker exec` cp command; Local: `cp ~/.claude-mem/memory.db`
@@ -151,9 +151,9 @@ Set up the Persistent Memory system for never-lose-context capability across Cla
 
 ## Documentation
 
-- User Guide: `/home/chiendv/.cchub/library/shared/docs/guide/reference/using-persistent-memory.md`
-- Architecture: `/home/chiendv/.cchub/library/shared/docs/guide/reference/PERSISTENT_MEMORY_ARCHITECTURE.md`
-- Remote Deployment: `/home/chiendv/.cchub/library/shared/docs/guide/setup/remote-memory-deployment.md`
+- User Guide: `@@CCHUB_LIBRARY@@/shared/docs/guide/reference/using-persistent-memory.md`
+- Architecture: `@@CCHUB_LIBRARY@@/shared/docs/guide/reference/PERSISTENT_MEMORY_ARCHITECTURE.md`
+- Remote Deployment: `@@CCHUB_LIBRARY@@/shared/docs/guide/setup/remote-memory-deployment.md`
 
 ---
 

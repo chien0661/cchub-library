@@ -20,7 +20,7 @@ Plumbing (`${CLAUDE_PLUGIN_ROOT}/scripts/opencode-status.sh`, `${CLAUDE_PLUGIN_R
 `${CLAUDE_PLUGIN_ROOT}/scripts/opencode-run.sh <role> "<prompt>" [title]` (timeout, events, artifact check; env `AGENT_TASK`, `AGENT_PHASE`, `AGENT_ARTIFACT`, `OPENCODE_RUN_TIMEOUT`),
 `${CLAUDE_PLUGIN_ROOT}/scripts/opencode-watch.sh` (SSE watcher for `Monitor`). Prompts must point to `docs/tasks/ID/...` files; the opencode agent writes its handoff there, Claude reads it and updates status.
 
-**Standard wake-up setup** (do this when delegating): (1) `Monitor` on `${CLAUDE_PLUGIN_ROOT}/scripts/opencode-watch.sh`; (2) run `opencode-run.sh` with `run_in_background`; (3) on notice, verify the artifact file, not the claim. Failure path: retry once -> Claude fallback -> skip and record in task.md Blockers; max 1 retry per phase, max 3 review loops. Full contract: `/home/chiendv/.cchub/library/shared/docs/guide/reference/opencode-integration.md`.
+**Standard wake-up setup** (do this when delegating): (1) `Monitor` on `${CLAUDE_PLUGIN_ROOT}/scripts/opencode-watch.sh`; (2) run `opencode-run.sh` with `run_in_background`; (3) on notice, verify the artifact file, not the claim. Failure path: retry once -> Claude fallback -> skip and record in task.md Blockers; max 1 retry per phase, max 3 review loops. Full contract: `@@CCHUB_LIBRARY@@/shared/docs/guide/reference/opencode-integration.md`.
 After editing PROJECT.md/.mcp.json: `sync` then `opencode-server.sh restart` (only when no phase is running).
 
 ## Behavior

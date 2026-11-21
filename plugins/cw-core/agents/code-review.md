@@ -91,7 +91,7 @@ Check against CLAUDE.md standards:
 ```
 
 ### 7. Create Review Report
-Create file: `docs/tasks/TASK-ID/handoff/review-report.md` using template from `/home/chiendv/.cchub/library/plugins/cw-core/templates/review-template.md`.
+Create file: `docs/tasks/TASK-ID/handoff/review-report.md` using template from `@@CCHUB_LIBRARY@@/plugins/cw-core/templates/review-template.md`.
 Include SonarQube results section if enabled. **Decision: APPROVED or CHANGES_REQUESTED**.
 
 ### 8. Update Task Status & Create Handoff

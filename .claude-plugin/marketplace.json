@@ -1,0 +1,8 @@
+{
+  "name": "cchub",
+  "owner": {
+    "name": "chiendv"
+  },
+  "description": "CCHub shared library (skills, agents, hooks, MCP)",
+  "plugins": []
+}

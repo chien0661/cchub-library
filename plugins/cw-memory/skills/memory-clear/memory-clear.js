@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // cchub: bound network calls so an unreachable worker can't stall Claude
-{ const f = globalThis.fetch; if (f) globalThis.fetch = (u, o = {}) => f(u, { signal: AbortSignal.timeout(Number(process.env.CCHUB_HOOK_FETCH_TIMEOUT || 3000)), ...o }); }
+{ const f = globalThis.fetch; if (f) globalThis.fetch = (u, o = {}) => f(u, { signal: AbortSignal.timeout(Number(process.env.CCHUB_HOOK_FETCH_TIMEOUT || 1500)), ...o }); }
 
 /**
  * Memory Clear Skill

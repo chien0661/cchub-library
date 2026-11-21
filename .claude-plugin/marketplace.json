@@ -4,5 +4,21 @@
     "name": "chiendv"
   },
   "description": "CCHub shared library (skills, agents, hooks, MCP)",
-  "plugins": []
+  "plugins": [
+    {
+      "name": "cw-atlassian",
+      "source": "./plugins/cw-atlassian",
+      "description": "Jira and Confluence skills"
+    },
+    {
+      "name": "cw-core",
+      "source": "./plugins/cw-core",
+      "description": "Multi-agent task workflow: agents, task skills, review/test/docs, opencode integration"
+    },
+    {
+      "name": "cw-memory",
+      "source": "./plugins/cw-memory",
+      "description": "Persistent memory: claude-mem hooks and memory skills"
+    }
+  ]
 }

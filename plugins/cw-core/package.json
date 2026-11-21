@@ -1,0 +1,7 @@
+{
+  "name": "cw-core",
+  "private": true,
+  "dependencies": {
+    "yaml": "^2.4.0"
+  }
+}

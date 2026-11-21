@@ -1,1 +1,14 @@
-{}
+{
+  "cw-core": {
+    "kind": "template",
+    "location": "/home/chiendv/Workspace/ai-template/claude-workspace-template"
+  },
+  "cw-atlassian": {
+    "kind": "template",
+    "location": "/home/chiendv/Workspace/ai-template/claude-workspace-template"
+  },
+  "cw-memory": {
+    "kind": "template",
+    "location": "/home/chiendv/Workspace/ai-template/claude-workspace-template"
+  }
+}

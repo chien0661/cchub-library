@@ -1,0 +1,8 @@
+{
+  "name": "a2a-bridge-server",
+  "version": "1.0.0",
+  "description": "MCP stdio server: talk to an A2A agent (e.g. opencode via opencode-a2a) from Claude Code. Zero dependencies.",
+  "type": "module",
+  "main": "index.js",
+  "license": "MIT"
+}

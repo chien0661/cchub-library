@@ -1,0 +1,8 @@
+{
+  "name": "agent-bridge-server",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server: mailbox between parallel Claude Code and opencode sessions",
+  "type": "module",
+  "main": "index.js",
+  "license": "MIT"
+}

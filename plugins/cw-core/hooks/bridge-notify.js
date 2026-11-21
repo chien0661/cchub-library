@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// cchub: bound network calls so an unreachable worker can't stall Claude
+{ const f = globalThis.fetch; if (f) globalThis.fetch = (u, o = {}) => f(u, { signal: AbortSignal.timeout(Number(process.env.CCHUB_HOOK_FETCH_TIMEOUT || 3000)), ...o }); }
 // UserPromptSubmit hook: tell Claude about unread bridge messages and unread failed/blocked agent events.
 const fs = require('fs'), path = require('path');
 const dir = process.env.AGENT_BRIDGE_DIR ? path.resolve(process.env.AGENT_BRIDGE_DIR) : path.join(process.cwd(), '.agent-bridge');

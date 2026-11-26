@@ -22,6 +22,19 @@ if (!fs.existsSync(MSGS)) fs.writeFileSync(MSGS, '');
 
 const pidAlive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
 const peerAlive = (p) => p && p.pid && pidAlive(p.pid);
+// Sessions of the same project on OTHER machines, written by the CCHub daemon (absent without it: nothing changes).
+// The daemon re-confirms the list (pushedAt) at least every minute while it is linked to the hub and empties it when the link drops;
+// a list older than REMOTE_TTL_MS is ignored, so a stopped daemon or lost link cannot leave ghost peers (and no "no peer" warning).
+const REMOTE = path.join(DIR, 'remote-peers.json');
+const REMOTE_TTL_MS = 2 * 60 * 1000;
+const readRemote = () => {
+  try {
+    const j = JSON.parse(fs.readFileSync(REMOTE, 'utf8'));
+    const at = Date.parse(j.pushedAt) || fs.statSync(REMOTE).mtimeMs;
+    if (Date.now() - at > REMOTE_TTL_MS) return [];
+    return (Array.isArray(j.peers) ? j.peers : []).filter((p) => p && typeof p.name === 'string');
+  } catch { return []; }
+};
 const readPeer = (name) => { try { return JSON.parse(fs.readFileSync(path.join(PEERS, `${name}.json`), 'utf8')); } catch { return null; } };
 
 // Unique identity per bridge process: AGENT_NAME, then <name>-2, <name>-3 ... (or <name>-<AGENT_TAG>). A dead peer's name is reusable.
@@ -226,7 +239,7 @@ async function callTool(name, a = {}) {
     fs.appendFileSync(MSGS, JSON.stringify(m) + '\n');
     const wake = a.wake === false ? 'wake skipped' : await wakePeers(to, ME);
     const warn = type === 'request' && !files ? ' [warning: request without files list; use claim_files]' : '';
-    const known = isBroadcast(to) || to === 'opencode' || readPeer(to) ? '' : ` [warning: no peer named "${to}" registered; see list_peers]`;
+    const known = isBroadcast(to) || to === 'opencode' || readPeer(to) || readRemote().some((p) => p.name.toLowerCase() === to) ? '' : ` [warning: no peer named "${to}" registered; see list_peers]`;
     return `sent ${m.id} to ${to}${thread ? ` thread ${thread}` : ''} (${wake})${warn}${known}`;
   }
   if (name === 'claim_files') {
@@ -279,6 +292,12 @@ async function callTool(name, a = {}) {
         const seen = p.last_seen ? `${Math.round((now - Date.parse(p.last_seen)) / 1000)}s ago` : 'n/a';
         return `${p.name}${p.name === ME ? ' (me)' : ''}  ${peerAlive(p) ? 'alive' : 'dead'}  role ${p.role || '-'}${p.label ? ` "${p.label}"` : ''}  last_seen ${seen}  pid ${p.pid}`; } catch { return null; }
     }).filter(Boolean);
+    const local = new Set(rows.map((r) => r.split(' ')[0]));
+    for (const p of readRemote()) {
+      if (local.has(p.name)) continue;
+      const seen = p.updatedAt && Date.parse(p.updatedAt) ? `${Math.round((now - Date.parse(p.updatedAt)) / 1000)}s ago` : 'n/a';
+      rows.push(`${p.name}  (remote: ${String(p.machine || '?').slice(0, 60)})  ${String(p.status || '-').slice(0, 20)}${p.title ? ` "${String(p.title).slice(0, 80)}"` : ''}  updated ${seen}`);
+    }
     const claims = readClaims().filter(validClaim).map((c) => `  claim: ${c.path} -> ${c.owner}${c.task ? ` (${c.task})` : ''}`);
     return (rows.join('\n') || 'No peers yet.') + (claims.length ? `\nFile claims:\n${claims.join('\n')}` : '');
   }
@@ -295,7 +314,7 @@ rl.on('line', async (line) => {
     if (method === 'initialize') {
       heartbeat();
       send({ jsonrpc: '2.0', id, result: { protocolVersion: params?.protocolVersion || '2024-11-05',
-        capabilities: { tools: {} }, serverInfo: { name: 'agent-bridge', version: '1.1.0' },
+        capabilities: { tools: {} }, serverInfo: { name: 'agent-bridge', version: '1.2.0' },
         instructions: `You are agent "${ME}" (role ${ROLE}). Peers can message you via this bridge. Check read_inbox at the start of a task and when the user mentions the peer agent.` } });
     } else if (method === 'tools/list') {
       send({ jsonrpc: '2.0', id, result: { tools: TOOLS } });

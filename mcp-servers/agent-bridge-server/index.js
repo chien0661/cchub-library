@@ -6,12 +6,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
 import crypto from 'node:crypto';
+import { normPath as normKey, overlap, validClaim as validClaimOf } from './claims.mjs';
 
 const BASE = (process.env.AGENT_NAME || 'unknown').toLowerCase();
 const DIR = path.resolve(process.env.AGENT_BRIDGE_DIR || process.env.BRIDGE_DIR || path.join(process.cwd(), '.agent-bridge'));
 const MSGS = path.join(DIR, 'messages.jsonl');
 const PEERS = path.join(DIR, 'peers');
 const LOCKS = path.join(DIR, 'locks.json');
+// Session checkout root that claim paths are relative to (worktree top, else project root). Unset: the cwd, as before.
+const ROOT = process.env.AGENT_BRIDGE_ROOT ? path.resolve(process.env.AGENT_BRIDGE_ROOT) : undefined;
 const EVENTS = path.join(DIR, 'events.jsonl');
 const MAX_TURNS = Math.max(1, parseInt(process.env.BRIDGE_MAX_TURNS || '6', 10) || 6);
 fs.mkdirSync(PEERS, { recursive: true });
@@ -135,9 +138,8 @@ function withLock(fn) {
 }
 const readClaims = () => { try { return JSON.parse(fs.readFileSync(LOCKS, 'utf8')).claims || []; } catch { return []; } };
 // A claim is valid while its TTL has not passed and its owner peer is alive (dead peers' claims expire at once).
-const validClaim = (c) => Date.parse(c.expires) > Date.now() && (c.owner === ME || peerAlive(readPeer(c.owner)));
-const normPath = (x) => { const abs = path.resolve(process.cwd(), String(x)); const rel = path.relative(process.cwd(), abs).replace(/\\/g, '/'); return (rel === '' ? '.' : rel).replace(/\/+$/, ''); };
-const overlap = (a, b) => a === b || a === '.' || b === '.' || a.startsWith(b + '/') || b.startsWith(a + '/');
+const validClaim = (c) => validClaimOf(c, ME, PEERS);
+const normPath = (x) => normKey(x, process.cwd(), ROOT);
 const saveClaims = (claims) => fs.writeFileSync(LOCKS, JSON.stringify({ claims }, null, 1));
 
 function loadAll() {
@@ -179,8 +181,8 @@ const TOOLS = [
   },
   {
     name: 'claim_files',
-    description: 'Claim ownership of files/dirs before editing so peers do not edit the same files. Fails (claims nothing) if another live peer owns an overlapping path. Claims expire after ttl_s (default 3600) or when the owner process dies. Release with release_files.',
-    inputSchema: { type: 'object', required: ['paths'], properties: { paths: { type: 'array', items: { type: 'string' } }, task: { type: 'string' }, ttl_s: { type: 'number' } } },
+    description: 'Claim ownership of files/dirs before editing so peers do not edit the same files; also claim shared runtime things as opaque keys "resource:<name>" (resource:db, resource:port:5180, resource:preview). A resource key conflicts only with the same key or its prefix at a ":" (resource:port covers resource:port:5180), never with files. Fails (claims nothing) if another live peer owns an overlapping path or resource. Claims expire after ttl_s (default 3600) or when the owner process dies. Release with release_files.',
+    inputSchema: { type: 'object', required: ['paths'], properties: { paths: { type: 'array', items: { type: 'string' }, description: 'Files/dirs (relative to the checkout root) or resource:<name> keys' }, task: { type: 'string' }, ttl_s: { type: 'number' } } },
   },
   {
     name: 'release_files',
@@ -194,7 +196,7 @@ const TOOLS = [
   },
   {
     name: 'list_peers',
-    description: 'List known agent sessions with role, label, alive/dead and last activity, plus active file claims. Peer names are unique per process (claude, claude-2 ...).',
+    description: 'List known agent sessions with role, label, alive/dead and last activity, plus active file and resource claims. Peer names are unique per process (claude, claude-2 ...).',
     inputSchema: { type: 'object', properties: {} },
   },
 ];

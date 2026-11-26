@@ -18,7 +18,8 @@ export function normPath(x, cwd = process.cwd(), root = cwd) {
   if (isResource(s)) { const k = s.replace(/:+$/, '').replace(/\s+/g, ''); return k === 'resource' || k === 'resource:' ? '' : k; }
   const abs = path.resolve(cwd, s);
   const rel = path.relative(path.resolve(root), abs).replace(/\\/g, '/');
-  return (rel === '' ? '.' : rel).replace(/\/+$/, '');
+  const key = (rel === '' ? '.' : rel).replace(/\/+$/, '');
+  return isResource(key) ? './' + key : key; // a file literally named resource:x must not look like a resource key
 }
 
 /** Two claim keys conflict: equal, or one covers the other. Resources never meet files; `.` covers files only. */

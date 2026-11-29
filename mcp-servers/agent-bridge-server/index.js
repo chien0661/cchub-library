@@ -7,6 +7,7 @@ import path from 'node:path';
 import readline from 'node:readline';
 import crypto from 'node:crypto';
 import { normPath as normKey, overlap, validClaim as validClaimOf } from './claims.mjs';
+import { inboxOf, snapshot } from './attach.mjs';
 
 const BASE = (process.env.AGENT_NAME || 'unknown').toLowerCase();
 const DIR = path.resolve(process.env.AGENT_BRIDGE_DIR || process.env.BRIDGE_DIR || path.join(process.cwd(), '.agent-bridge'));
@@ -166,7 +167,7 @@ function unread() {
   return { all, off, msgs: all.slice(off).filter(forMe) };
 }
 
-const fmt = (m) => `[${m.id}] ${m.ts} ${m.from} -> ${m.to}${m.task ? ` (${m.task})` : ''} <${m.type}>${m.thread ? ` thread:${m.thread}` : ''}${m.reply_to ? ` re:${m.reply_to}` : ''}${m.files && m.files.length ? ` files:${m.files.join(',')}` : ''}\n${m.body}`;
+const fmt = (m) => `[${m.id}] ${m.ts} ${m.from} -> ${m.to}${m.task ? ` (${m.task})` : ''} <${m.type}>${m.thread ? ` thread:${m.thread}` : ''}${m.reply_to ? ` re:${m.reply_to}` : ''}${m.files && m.files.length ? ` files:${m.files.join(',')}` : ''}\n${m.body}${m.attach && m.attach.length ? `\n[attached: ${m.attach.join(', ')} — copies are in ${inboxOf(DIR, m.id)}/ (same relative paths); copy what you need into your checkout]` : ''}`;
 
 const TOOLS = [
   {
@@ -180,6 +181,7 @@ const TOOLS = [
       reply_to: { type: 'string', description: 'Optional id of the message being answered (the thread is inherited)' },
       thread: { type: 'string', description: 'Optional conversation id. Messages in one thread are limited to BRIDGE_MAX_TURNS (default 6); then sends are rejected and a blocked event tells the user.' },
       files: { type: 'array', items: { type: 'string' }, description: 'Files the request will touch (required for type=request inside a thread; use claim_files first)' },
+      attach: { type: 'array', items: { type: 'string' }, description: 'Files or folders of this checkout to SEND with the message (e.g. a plan folder docs/tasks/TASK-005). The recipient gets a copy in its .agent-bridge/inbox/<message id>/ with the same relative paths, also on another machine of the CCHub fleet. Max 50 MB / 500 files; .git and node_modules are skipped.' },
       wake: { type: 'boolean', description: 'Wake the peer TUI so it reads the message now (default true; needs PEER_URLS)' } } },
   },
   {
@@ -234,13 +236,20 @@ async function callTool(name, a = {}) {
         throw new Error(`thread limit reached: "${thread}" has ${turns}/${MAX_TURNS} turns. Stop replying and tell the user; a human must continue (new thread id or higher BRIDGE_MAX_TURNS).`);
       }
     }
-    const m = { id: crypto.randomBytes(4).toString('hex'), ts: new Date().toISOString(), from: ME, to,
-      type, task: a.task || undefined, thread, files, reply_to: a.reply_to || undefined, body: String(a.body) };
+    const id = crypto.randomBytes(4).toString('hex');
+    let attach, sent = '';
+    if (Array.isArray(a.attach) && a.attach.length) {
+      const r = snapshot(DIR, id, a.attach.map(String), process.cwd(), ROOT || process.cwd());
+      attach = r.attach;
+      sent = ` with ${r.files} file(s), ${Math.max(1, Math.round(r.bytes / 1024))} KB attached`;
+    }
+    const m = { id, ts: new Date().toISOString(), from: ME, to,
+      type, task: a.task || undefined, thread, files, attach, reply_to: a.reply_to || undefined, body: String(a.body) };
     fs.appendFileSync(MSGS, JSON.stringify(m) + '\n');
     const wake = a.wake === false ? 'wake skipped' : await wakePeers(to, ME);
     const warn = type === 'request' && !files ? ' [warning: request without files list; use claim_files]' : '';
     const known = isBroadcast(to) || to === 'opencode' || readPeer(to) || readRemote().some((p) => p.name.toLowerCase() === to) ? '' : ` [warning: no peer named "${to}" registered; see list_peers]`;
-    return `sent ${m.id} to ${to}${thread ? ` thread ${thread}` : ''} (${wake})${warn}${known}`;
+    return `sent ${m.id} to ${to}${thread ? ` thread ${thread}` : ''}${sent} (${wake})${warn}${known}`;
   }
   if (name === 'claim_files') {
     const paths = (Array.isArray(a.paths) ? a.paths : []).map(normPath).filter(Boolean);
@@ -314,7 +323,7 @@ rl.on('line', async (line) => {
     if (method === 'initialize') {
       heartbeat();
       send({ jsonrpc: '2.0', id, result: { protocolVersion: params?.protocolVersion || '2024-11-05',
-        capabilities: { tools: {} }, serverInfo: { name: 'agent-bridge', version: '1.2.0' },
+        capabilities: { tools: {} }, serverInfo: { name: 'agent-bridge', version: '1.3.0' },
         instructions: `You are agent "${ME}" (role ${ROLE}). Peers can message you via this bridge. Check read_inbox at the start of a task and when the user mentions the peer agent.` } });
     } else if (method === 'tools/list') {
       send({ jsonrpc: '2.0', id, result: { tools: TOOLS } });

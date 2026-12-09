@@ -1,3 +1,8 @@
+---
+name: task-plan
+description: "Plan a task: gather requirements and write docs/tasks/<ID>/implementation-plan.md. Use after task-create, or when the user asks to plan or design a task before coding."
+---
+
 # /task-plan - Interactive Task Planning
 
 ## Usage

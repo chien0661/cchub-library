@@ -1,3 +1,8 @@
+---
+name: dev-task
+description: "Implement a task (code + unit tests) following docs/tasks/<ID>/implementation-plan.md, then move it to review. Use when the user asks to implement, code or fix a TASK/BUG/DEBT id or the task in progress."
+---
+
 # /dev-task - Code Implementation Command
 
 ## Usage

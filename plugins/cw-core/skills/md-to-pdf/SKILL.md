@@ -1,3 +1,9 @@
+---
+name: md-to-pdf
+description: "Convert a Markdown file to PDF (PlantUML rendered via plantuml.com). Only when the user asks."
+disable-model-invocation: true
+---
+
 # /md-to-pdf - Convert Markdown to PDF
 
 ## Usage

@@ -1,3 +1,8 @@
+---
+name: task-status
+description: "Change a task's status (TODO, IN_PROGRESS, IN_REVIEW, IN_TESTING, BLOCKED, DONE…) and regenerate docs/tasks/dashboard.md. Use whenever a task's state changes or the user asks for it."
+---
+
 # /task-status - Update Task Status
 
 ## Usage

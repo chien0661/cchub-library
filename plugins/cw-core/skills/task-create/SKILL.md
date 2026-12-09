@@ -1,3 +1,8 @@
+---
+name: task-create
+description: "Create a tracked task folder docs/tasks/<ID> (task.md + dashboard) for a feature, bug or tech-debt item. Use when the user asks for new work bigger than a quick edit, or names a TASK/BUG/DEBT id that does not exist yet."
+---
+
 # /task-create - Create New Task
 
 ## Usage

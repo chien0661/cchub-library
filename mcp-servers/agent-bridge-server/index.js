@@ -17,7 +17,7 @@ const LOCKS = path.join(DIR, 'locks.json');
 // Session checkout root that claim paths are relative to (worktree top, else project root). Unset: the cwd, as before.
 const ROOT = process.env.AGENT_BRIDGE_ROOT ? path.resolve(process.env.AGENT_BRIDGE_ROOT) : undefined;
 const EVENTS = path.join(DIR, 'events.jsonl');
-const MAX_TURNS = Math.max(1, parseInt(process.env.BRIDGE_MAX_TURNS || '30', 10) || 30);
+const MAX_TURNS = Math.max(1, parseInt(process.env.BRIDGE_MAX_TURNS || '100', 10) || 100);
 fs.mkdirSync(PEERS, { recursive: true });
 if (!fs.existsSync(MSGS)) fs.writeFileSync(MSGS, '');
 
@@ -182,7 +182,7 @@ const TOOLS = [
       type: { type: 'string', enum: ['request', 'reply', 'info', 'question'], description: 'Default: info' },
       task: { type: 'string', description: 'Optional task id, e.g. TASK-001' },
       reply_to: { type: 'string', description: 'Optional id of the message being answered (the thread is inherited)' },
-      thread: { type: 'string', description: 'Optional conversation id. Messages in one thread are limited to BRIDGE_MAX_TURNS (default 30); then sends are rejected and a blocked event tells the user.' },
+      thread: { type: 'string', description: 'Optional conversation id. Messages in one thread are limited to BRIDGE_MAX_TURNS (default 100); then sends are rejected and a blocked event tells the user.' },
       files: { type: 'array', items: { type: 'string' }, description: 'Files the request will touch (required for type=request inside a thread; use claim_files first)' },
       attach: { type: 'array', items: { type: 'string' }, description: 'Files or folders of this checkout to SEND with the message (e.g. a plan folder docs/tasks/TASK-005). The recipient gets a copy in its .agent-bridge/inbox/<message id>/ with the same relative paths, also on another machine of the CCHub fleet. Max 50 MB / 500 files; .git and node_modules are skipped.' },
       wake: { type: 'boolean', description: 'Wake the peer TUI so it reads the message now (default true; needs PEER_URLS)' } } },
@@ -326,7 +326,7 @@ rl.on('line', async (line) => {
     if (method === 'initialize') {
       heartbeat();
       send({ jsonrpc: '2.0', id, result: { protocolVersion: params?.protocolVersion || '2024-11-05',
-        capabilities: { tools: {} }, serverInfo: { name: 'agent-bridge', version: '1.3.2' },
+        capabilities: { tools: {} }, serverInfo: { name: 'agent-bridge', version: '1.3.3' },
         instructions: `You are agent "${ME}" (role ${ROLE}). Peers can message you via this bridge. Check read_inbox at the start of a task and when the user mentions the peer agent.` } });
     } else if (method === 'tools/list') {
       send({ jsonrpc: '2.0', id, result: { tools: TOOLS } });

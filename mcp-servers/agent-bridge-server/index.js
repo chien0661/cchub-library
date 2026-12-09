@@ -22,7 +22,10 @@ fs.mkdirSync(PEERS, { recursive: true });
 if (!fs.existsSync(MSGS)) fs.writeFileSync(MSGS, '');
 
 const pidAlive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
-const peerAlive = (p) => p && p.pid && pidAlive(p.pid);
+// A pid alone is not proof: after a reboot it can belong to another program. A live bridge heartbeats every 30 s,
+// so a peer whose last_seen is older than 3 minutes is dead even if its pid exists.
+const STALE_MS = 3 * 60 * 1000;
+const peerAlive = (p) => !!(p && p.pid && pidAlive(p.pid) && !(p.last_seen && Date.now() - Date.parse(p.last_seen) > STALE_MS));
 // Sessions of the same project on OTHER machines, written by the CCHub daemon (absent without it: nothing changes).
 // The daemon re-confirms the list (pushedAt) at least every minute while it is linked to the hub and empties it when the link drops;
 // a list older than REMOTE_TTL_MS is ignored, so a stopped daemon or lost link cannot leave ghost peers (and no "no peer" warning).
@@ -323,7 +326,7 @@ rl.on('line', async (line) => {
     if (method === 'initialize') {
       heartbeat();
       send({ jsonrpc: '2.0', id, result: { protocolVersion: params?.protocolVersion || '2024-11-05',
-        capabilities: { tools: {} }, serverInfo: { name: 'agent-bridge', version: '1.3.0' },
+        capabilities: { tools: {} }, serverInfo: { name: 'agent-bridge', version: '1.3.1' },
         instructions: `You are agent "${ME}" (role ${ROLE}). Peers can message you via this bridge. Check read_inbox at the start of a task and when the user mentions the peer agent.` } });
     } else if (method === 'tools/list') {
       send({ jsonrpc: '2.0', id, result: { tools: TOOLS } });

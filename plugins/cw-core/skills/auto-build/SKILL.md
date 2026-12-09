@@ -1,3 +1,8 @@
+---
+name: auto-build
+description: "Build, test, lint, run, clean or install the project with the commands in PROJECT.md. Use when you need to build the project or run its tests."
+---
+
 # /auto-build - Build Automation
 
 ## Usage

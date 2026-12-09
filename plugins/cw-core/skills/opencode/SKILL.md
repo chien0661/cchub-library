@@ -1,3 +1,8 @@
+---
+name: opencode
+description: "Work with an opencode peer session: status, delegate a task phase, read its inbox. Use when the user mentions opencode or asks to delegate work to it."
+---
+
 # /opencode - Collaborate with the opencode session
 
 ## Usage

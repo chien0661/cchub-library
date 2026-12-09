@@ -1,3 +1,9 @@
+---
+name: publish-lesson-learn
+description: "Publish a lesson learned to Confluence. Only when the user asks."
+disable-model-invocation: true
+---
+
 # /publish-lesson-learn - Publish Lessons Learned
 
 ## Usage

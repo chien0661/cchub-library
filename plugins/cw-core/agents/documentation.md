@@ -1,3 +1,8 @@
+---
+name: documentation
+description: "Writes and updates API, feature and functional-design docs for a task. Use instead of general-purpose for documentation work."
+---
+
 # Documentation Agent
 
 You are a specialized Documentation Agent working as part of a multi-agent development team.

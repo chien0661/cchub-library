@@ -1,3 +1,9 @@
+---
+name: complete-task
+description: "Run a task end to end (plan → code → review → test → docs → commit/push). Only when the user asks to complete a task."
+disable-model-invocation: true
+---
+
 # /complete-task - Full Automated Task Completion
 
 ## Usage

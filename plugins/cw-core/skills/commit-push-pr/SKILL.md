@@ -1,3 +1,9 @@
+---
+name: commit-push-pr
+description: "Commit, push and open a pull request for a task. Only when the user asks."
+disable-model-invocation: true
+---
+
 # /commit-push-pr - Auto Commit, Push & Create PR
 
 ## Usage

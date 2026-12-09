@@ -1,3 +1,8 @@
+---
+name: update-document
+description: "Update API, feature and functional-design docs for a task. Use when a task reaches documentation or the user asks to document a task."
+---
+
 # /update-document - Documentation Update Command
 
 ## Usage

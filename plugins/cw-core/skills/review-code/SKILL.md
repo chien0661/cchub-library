@@ -1,3 +1,8 @@
+---
+name: review-code
+description: "Review a task's code against its plan, coding rules and security; writes the review report and moves the task on or back. Use after dev-task, or when the user asks to review a task."
+---
+
 # /review-code - Code Review Command
 
 ## Usage

@@ -1,3 +1,8 @@
+---
+name: test-task
+description: "Write and run API/integration/E2E tests for a task and record the results. Use after review passes, or when the user asks to test a task."
+---
+
 # /test-task - Automated Testing Command
 
 ## Usage
